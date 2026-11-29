@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penilaian Mahasiswa</title>
+</head>
+<body>
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label>Nama Mahasiswa:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+
+    <br><br>
+
+    <label>Nilai:</label>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+
+    <br><br>
+
+    <button id="proses">Proses Nilai</button>
+
+    <p id="hasil"></p>
+
+    <script>
+        function cekKelulusan(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        document.getElementById("proses")
+            .addEventListener("click", function() {
+
+            const nama = document.getElementById("nama").value.trim();
+            const inputNilai = document.getElementById("nilai").value;
+            const hasil = document.getElementById("hasil");
+
+            if (nama === "") {
+                hasil.textContent = "Nama wajib diisi";
+                return;
+            }
+
+            if (inputNilai === "") {
+                hasil.textContent = "Nilai wajib diisi";
+                return;
+            }
+
+            const nilai = Number(inputNilai);
+
+            if (nilai < 0 || nilai > 100) {
+                hasil.textContent = "Nilai harus 0-100";
+                return;
+            }
+
+            const status = cekKelulusan(nilai);
+
+            hasil.textContent =
+                nama + " — " + nilai + " — " + status;
+        });
+    </script>
+</body>
+</html>
